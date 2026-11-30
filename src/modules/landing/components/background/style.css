@@ -1,4 +1,4 @@
-.landing__background{
+.landing__background {
   position: absolute;
   top: 0;
   left: 0;
@@ -8,11 +8,11 @@
   overflow: hidden;
 }
 
-.landing__background__image{
+.landing__background__image {
   position: absolute;
   width: 200vw;
   height: 200vh;
-  background-size: 100vw;
+  background-size: 1280px;
   background-repeat: repeat;
   animation: InfiniteScroll 60s linear infinite;
   transform: rotate(65deg) scale(1.7);
@@ -20,12 +20,8 @@
   filter: blur(1px);
 }
 
-
-
 @keyframes InfiniteScroll {
-
   to {
-    background-position: 100vw 0;
+    background-position: 1280px 0;
   }
-  
 }

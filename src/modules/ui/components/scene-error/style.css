@@ -1,0 +1,16 @@
+.scene__error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  color: white;
+  text-align: center;
+}
+
+.scene__error p {
+  max-width: 56ch;
+}

@@ -1,13 +1,6 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-nocheck
-interface FlatProps {
-  nodes: { [name: string]: any };
-  materials: { [name: string]: any };
-}
+import { SceneAssets } from '_modules/scene/types/assets';
 
-export default ({ nodes, materials }: FlatProps) => {
+export default ({ nodes, materials }: SceneAssets) => {
   return (
     <group
       name="SignBoard"
@@ -17,8 +10,6 @@ export default ({ nodes, materials }: FlatProps) => {
     >
       <mesh
         name="board16"
-        castShadow
-        receiveShadow
         geometry={nodes.board16.geometry}
         material={materials.board}
         position={[61.94, -22.78, -15.06]}
@@ -27,8 +18,6 @@ export default ({ nodes, materials }: FlatProps) => {
       />
       <mesh
         name="board18"
-        castShadow
-        receiveShadow
         geometry={nodes.board18.geometry}
         material={materials.board}
         position={[86.01, -22.78, -12.44]}
@@ -37,8 +26,6 @@ export default ({ nodes, materials }: FlatProps) => {
       />
       <mesh
         name="board19"
-        castShadow
-        receiveShadow
         geometry={nodes.board19.geometry}
         material={materials.board}
         position={[84.21, -22.74, -6.39]}
@@ -47,8 +34,6 @@ export default ({ nodes, materials }: FlatProps) => {
       />
       <mesh
         name="board21"
-        castShadow
-        receiveShadow
         geometry={nodes.board21.geometry}
         material={materials.board}
         position={[72.96, -22.44, -5.37]}
@@ -57,8 +42,6 @@ export default ({ nodes, materials }: FlatProps) => {
       />
       <mesh
         name="board23"
-        castShadow
-        receiveShadow
         geometry={nodes.board23.geometry}
         material={materials.board}
         position={[34.86, 11.65, -14.45]}
@@ -67,8 +50,6 @@ export default ({ nodes, materials }: FlatProps) => {
       />
       <mesh
         name="board25"
-        castShadow
-        receiveShadow
         geometry={nodes.board25.geometry}
         material={materials.board}
         position={[77.63, -22.21, -12.78]}
@@ -77,8 +58,6 @@ export default ({ nodes, materials }: FlatProps) => {
       />
       <mesh
         name="board31"
-        castShadow
-        receiveShadow
         geometry={nodes.board31.geometry}
         material={materials.board}
         position={[69.62, -22.59, -12.25]}

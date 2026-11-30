@@ -1,12 +1,12 @@
 import { MeshReflectorMaterial } from '@react-three/drei';
 
-export default () => {
-  return (
-    <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.5, 0]}>
-      <planeGeometry attach="geometry" args={[100, 100]} />
+const Ground = ({ reflective }: { reflective: boolean }) => (
+  <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.5, 0]}>
+    <planeGeometry args={[100, 100]} />
+    {reflective ? (
       <MeshReflectorMaterial
         blur={[300, 30]}
-        resolution={2048}
+        resolution={1024}
         mixBlur={1}
         mixStrength={80}
         roughness={1}
@@ -17,6 +17,10 @@ export default () => {
         metalness={0.7}
         mirror={0}
       />
-    </mesh>
-  );
-};
+    ) : (
+      <meshStandardMaterial color="#1e1e1e" roughness={1} metalness={0.7} />
+    )}
+  </mesh>
+);
+
+export default Ground;

@@ -7,7 +7,7 @@ export default () => {
         className="landing__background__image"
         style={{
           backgroundImage: `url(
-            './assets/background.png')`,
+            '/assets/background.webp')`,
         }}
       />
     </div>

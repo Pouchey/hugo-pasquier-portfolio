@@ -1,6 +1,4 @@
-import { ProjectType } from '_types/project';
+import projects from '_assets/projects';
 
-export const getProject = (id: string | null, projects: ProjectType[]) => {
-  if (!id) return null;
-  return projects.find((project: ProjectType) => project.name === id);
-};
+export const getProject = (name: string | null) =>
+  projects.find((project) => project.name === name);

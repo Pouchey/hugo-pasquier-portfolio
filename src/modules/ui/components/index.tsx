@@ -1,67 +1,68 @@
 import Icon from '_components/icon';
-import Reveal from '_components/reveal';
 
 import { useLandingContext } from '_modules/landing/hooks/useContext';
-import Overlay from '_modules/overlay/components';
+import { useOverlayContext } from '_modules/overlay/hooks/useContext';
 import { useResumeContext } from '_modules/resume/hooks/useContext';
 
+import SceneNav from './scene-nav';
 import './style.css';
 
-export default () => {
-  const { dispatch: dispatchResume } = useResumeContext();
-  const { dispatch: dispatchLanding } = useLandingContext();
+const UI = () => {
+  const { state: overlay, dispatch: dispatchOverlay } = useOverlayContext();
+  const { state: resume, dispatch: dispatchResume } = useResumeContext();
+  const { state: landing, dispatch: dispatchLanding } = useLandingContext();
+
+  const showHome = () => {
+    dispatchOverlay({ type: 'resetCamera' });
+    dispatchLanding({ type: 'show' });
+  };
+
+  const isSceneActive =
+    !landing.visible && !resume.isResumeOpened && !overlay.isModalOpen;
 
   return (
     <>
-      <div className="ui__header">
-        <Reveal
-          className="ui__title"
-          type="fadeInLeft"
-          threshold={0}
-          delay={600}
-          onClick={() => dispatchLanding({ type: 'show' })}
-        >
-          Hugo Pasquier —
-        </Reveal>
-        <Reveal
-          className="ui__info"
-          type="fadeInRight"
-          threshold={0}
-          delay={600}
+      <header
+        className={`ui__header ${landing.visible ? 'opaque' : ''}`}
+        inert={resume.isResumeOpened}
+      >
+        <button className="ui__title" onClick={showHome}>
+          Hugo Pasquier
+        </button>
+        <button
+          className="button"
           onClick={() => dispatchResume({ type: 'openResume' })}
         >
           Voir mon CV
-        </Reveal>
-      </div>
-      <Overlay />
-      <div className="ui__footer">
-        <Reveal
-          className="ui__networks"
-          type="fadeInLeft"
-          threshold={0}
-          delay={600}
-        >
-          <a
-            className="ui__network"
-            href="https://www.linkedin.com/in/hugo-pasquier-7b6353202/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Icon iconName="linkedin" size={32} color="#fff" />
-            <p className="ui__network__name">Hugo Pasquier</p>
-          </a>
-
-          <a
-            className="ui__network"
-            href="https://www.github.com/hugopasquier"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Icon iconName="github" size={30} color="#fff" />
-            <p className="ui__network__name">hugopasquier</p>
-          </a>
-        </Reveal>
-      </div>
+        </button>
+      </header>
+      {isSceneActive && (
+        <>
+          <SceneNav />
+          <div className="ui__networks">
+            <a
+              className="ui__network"
+              href="https://www.linkedin.com/in/hugo-pasquier-7b6353202/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Icon iconName="linkedin" size={28} />
+              <span className="ui__network__name">Hugo Pasquier</span>
+            </a>
+            <a
+              className="ui__network"
+              href="https://www.github.com/hugopasquier"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Icon iconName="github" size={28} />
+              <span className="ui__network__name">hugopasquier</span>
+            </a>
+          </div>
+        </>
+      )}
     </>
   );
 };
+
+export default UI;

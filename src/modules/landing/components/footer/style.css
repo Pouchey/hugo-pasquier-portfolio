@@ -1,21 +1,22 @@
-.landing__footer{
-  position:absolute;
-  bottom: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 100px;
-  color: #fff;
-  background-color: #0e0e0e;
-  overflow: scroll;
+.landing__footer {
+  padding: 32px 24px;
+  color: white;
 }
 
-.landing__footer__content{
+.landing__footer__content {
   display: flex;
-  gap: 10px;
+  gap: 16px;
   justify-content: center;
   align-items: center;
-  width: 100%;
-  height: 100%;
+}
+
+.landing__footer__link {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+}
+
+.landing__footer__link:hover {
+  color: var(--dark-color-2);
+  background: white;
 }

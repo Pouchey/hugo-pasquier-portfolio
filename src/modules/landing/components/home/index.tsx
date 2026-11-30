@@ -1,5 +1,3 @@
-import Reveal from '_components/reveal';
-
 import { useResumeContext } from '_modules/resume/hooks/useContext';
 
 import './style.css';
@@ -8,14 +6,12 @@ export default () => {
   const { dispatch: dispatchResume } = useResumeContext();
 
   return (
-    <Reveal type="zoomIn" className="landing__home" threshold={0.1}>
+    <div className="landing__home">
       <div className="landing__home__present">
-        <h1 className="landing__title">
-          <span className="landing__highlight">Hugo Pasquier</span>
-        </h1>
-        <h2 className="landing__subtitle">Développeur de Jeux Vidéo</h2>
+        <h2>Hugo Pasquier</h2>
+        <p>Développeur de jeux vidéo</p>
       </div>
-      <img className="landing__home__image" src="./assets/sylvain.png" />
+      <img className="landing__home__image" src="/assets/sylvain.png" alt="" />
 
       <div className="landing__description">
         <p>
@@ -35,12 +31,12 @@ export default () => {
           énormément.
         </p>
       </div>
-      <span
-        className="landing__home__resume"
+      <button
+        className="button"
         onClick={() => dispatchResume({ type: 'openResume' })}
       >
         Voir mon CV
-      </span>
-    </Reveal>
+      </button>
+    </div>
   );
 };

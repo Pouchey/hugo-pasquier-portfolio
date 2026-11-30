@@ -3,7 +3,7 @@ import './style.css';
 export default () => {
   return (
     <div className="resume__common__container">
-      <h1>Hard Skills</h1>
+      <h2>Hard Skills</h2>
       <div className="resume__hard__skills__container">
         <div className="resume__hard__skills_technologies">
           <img src="/assets/technologies/cpp.png" alt="cpp" />

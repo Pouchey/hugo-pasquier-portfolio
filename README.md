@@ -7,7 +7,7 @@ Ce projet est un portfolio pour Hugo Pasquier, un développeur de jeux. Il a ét
 Ces instructions vous permettront de récupérer une copie du projet sur votre machine locale pour des fins de développement et de test.
 
 ### Prérequis 📋
-- [Node.js](https://nodejs.org/)
+- [Node.js](https://nodejs.org/) 22.12 ou plus récent
 - [npm](https://www.npmjs.com/)
 - [Vite](https://github.com/vitejs/vite)
 
@@ -30,7 +30,7 @@ npm run dev
 
 ### Linter 📝
 ```bash
-npm run lint:all
+npm run lint:fix && npm run format
 ```
 
 ## Déploiement 📦
@@ -51,7 +51,7 @@ Ce site web est déployé sur [Netlify](https://www.netlify.com/) et est accessi
 
 ## License 📄
 
-Ce projet est sous licence MIT - voir le fichier [LICENSE.md](LICENSE.md) pour plus d'informations.
+Ce projet est sous licence MIT - voir le fichier [LICENSE.MD](LICENSE.MD) pour plus d'informations.
 
 ## Remerciements 🙏
 

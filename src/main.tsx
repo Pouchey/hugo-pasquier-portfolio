@@ -1,10 +1,15 @@
-import ReactDOM from 'react-dom/client';
+import '@fontsource-variable/inter';
+import '@fontsource/poppins/latin-700.css';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
 
 import '_style/global.css';
 import '_style/theme.css';
 
 import App from './App';
 
-ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
-  <App />
+createRoot(document.getElementById('root') as HTMLElement).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
 );

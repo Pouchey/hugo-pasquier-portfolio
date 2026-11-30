@@ -3,7 +3,7 @@ import './style.css';
 export default () => {
   return (
     <div className="resume__common__container">
-      <h1>Diplômes</h1>
+      <h2>Diplômes</h2>
       <div className="resume__school__container">
         <div className="resume__school__list">
           <div className="wrapper">

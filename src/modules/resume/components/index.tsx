@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 import Icon from '_components/icon';
 
@@ -31,22 +31,28 @@ export default () => {
 
   const ref = useRef<HTMLDivElement>(null);
 
-  if (state.isResumeOpened) {
-    if (ref.current) {
-      ref.current.scroll({ top: 0, behavior: 'smooth' });
-    }
-  }
+  useEffect(() => {
+    if (state.isResumeOpened) ref.current?.scroll({ top: 0 });
+  }, [state.isResumeOpened]);
 
   return (
-    <div id="resume" className={state.isResumeOpened ? 'opened' : 'closed'}>
+    <div
+      id="resume"
+      className={state.isResumeOpened ? 'opened' : 'closed'}
+      inert={!state.isResumeOpened}
+    >
       <GoBackButton />
       <div className="resume__container" ref={ref}>
         <Header />
-        <InfoCard />
-        <HardSkills />
-        <SoftSkills />
-        <School />
-        <Work />
+        <div className="resume__layout">
+          <InfoCard />
+          <div>
+            <HardSkills />
+            <SoftSkills />
+            <School />
+            <Work />
+          </div>
+        </div>
       </div>
     </div>
   );

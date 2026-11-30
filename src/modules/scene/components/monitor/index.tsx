@@ -1,82 +1,85 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-nocheck
-import { useVideoTexture } from '@react-three/drei';
-
-import projects from '_assets/projects';
+import { useCursor } from '@react-three/drei';
+import { ThreeEvent } from '@react-three/fiber';
+import { Suspense, useMemo, useState } from 'react';
 
 import { useOverlayContext } from '_modules/overlay/hooks/useContext';
-import useCameraControls from '_modules/scene/hooks/useCameraControls';
+import { createScreenGeometry } from '_modules/scene/screen';
 import { MonitorType } from '_modules/scene/types/Monitor';
+import { SceneAssets } from '_modules/scene/types/assets';
 
 import { getProject } from '_utils/projects';
 
-interface Props {
-  nodes: { [name: string]: any };
-  materials: { [name: string]: any };
+import Screen from './screen';
+
+interface Props extends SceneAssets {
   monitor: MonitorType;
+  active: boolean;
 }
 
-export default ({ nodes, materials, monitor }: Props) => {
-  const { moveCamera } = useCameraControls();
+const Monitor = ({ nodes, materials, monitor, active }: Props) => {
+  const { state, dispatch } = useOverlayContext();
+  const [hovered, setHovered] = useState(false);
+  useCursor(hovered && active);
 
-  const { dispatch } = useOverlayContext();
+  const { id } = monitor;
+  const prefix = `CubeMonitorArm01001_Cube00${id}`;
+  const project = getProject(monitor.projectName);
 
-  const project = getProject(monitor.projectId, projects);
+  const screenGeometry = useMemo(
+    () => createScreenGeometry(nodes[`${prefix}_1`].geometry),
+    [nodes, prefix]
+  );
 
-  const handlePointerDown = (e: { stopPropagation: () => void }) => {
-    e.stopPropagation();
-    moveCamera(monitor.focus.position, monitor.position);
-    dispatch({ type: 'setSelectedObject', payload: { id: monitor.projectId } });
+  // First click brings the camera in front, second one opens the project.
+  const handleClick = (event: ThreeEvent<MouseEvent>) => {
+    event.stopPropagation();
+    if (state.monitorId === id)
+      dispatch({ type: 'openProject', projectName: monitor.projectName });
+    else dispatch({ type: 'focusMonitor', monitorId: id });
   };
 
-  const texture = useVideoTexture(project.video as string);
   return (
     <group
-      name={`Monitor_${monitor.id}`}
+      name={`Monitor_${id}`}
       position={monitor.position}
       rotation={monitor.rotation}
       scale={0.5}
-      onPointerDown={handlePointerDown}
+      onClick={handleClick}
+      onPointerOver={(event) => {
+        event.stopPropagation();
+        setHovered(true);
+      }}
+      onPointerOut={() => setHovered(false)}
     >
       <mesh
-        name={`CubeMonitorArm01001_Cube00${monitor.id}`}
-        castShadow
-        receiveShadow
-        geometry={nodes[`CubeMonitorArm01001_Cube00${monitor.id}`]?.geometry}
+        geometry={nodes[prefix].geometry}
         material={materials.customMetalicArm}
       />
-      <mesh
-        name={`CubeMonitorArm01001_Cube00${monitor.id}_1`}
-        castShadow
-        receiveShadow
-        geometry={nodes[`CubeMonitorArm01001_Cube00${monitor.id}_1`]?.geometry}
-      >
-        <meshBasicMaterial map={texture} />
+      <mesh name={`Screen_${id}`} geometry={screenGeometry}>
+        {project && (
+          <Suspense fallback={<meshBasicMaterial color="black" />}>
+            <Screen
+              project={project}
+              aspect={screenGeometry.userData.aspect as number}
+              active={active}
+            />
+          </Suspense>
+        )}
       </mesh>
       <mesh
-        name={`CubeMonitorArm01001_Cube00${monitor.id}_2`}
-        castShadow
-        receiveShadow
-        geometry={nodes[`CubeMonitorArm01001_Cube00${monitor.id}_2`]?.geometry}
-        material={materials[`monitoHuelle2dark.00${monitor.id}`]}
+        geometry={nodes[`${prefix}_2`].geometry}
+        material={materials[`monitoHuelle2dark.00${id}`]}
       />
       <mesh
-        name={`CubeMonitorArm01001_Cube00${monitor.id}_3`}
-        castShadow
-        receiveShadow
-        geometry={nodes[`CubeMonitorArm01001_Cube00${monitor.id}_3`]?.geometry}
-        material={materials[`HolzverkleidungDark.00${monitor.id}`]}
+        geometry={nodes[`${prefix}_3`].geometry}
+        material={materials[`HolzverkleidungDark.00${id}`]}
       />
       <mesh
-        name={`CubeMonitorArm01001_Cube00${monitor.id}_4`}
-        castShadow
-        receiveShadow
-        geometry={nodes[`CubeMonitorArm01001_Cube00${monitor.id}_4`]?.geometry}
-        material={materials.GlowLampBlue}
+        geometry={nodes[`${prefix}_4`].geometry}
+        material={materials['GlowLampBlue.005']}
       />
     </group>
   );
 };
+
+export default Monitor;

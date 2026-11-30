@@ -1,6 +1,4 @@
-import { useRef } from 'react';
-
-import Reveal from '_components/reveal';
+import { useEffect, useRef } from 'react';
 
 import { useLandingContext } from '../hooks/useContext';
 
@@ -11,48 +9,44 @@ import Projects from './projects';
 import './style.css';
 import Title from './title';
 
-export default () => {
+const Landing = () => {
   const { state, dispatch } = useLandingContext();
+  const ref = useRef<HTMLElement>(null);
 
-  const handleExplore = () => {
-    dispatch({ type: 'hide' });
-  };
+  useEffect(() => {
+    if (state.visible) ref.current?.scroll({ top: 0 });
+  }, [state.visible]);
 
-  const ref = useRef<HTMLDivElement>(null);
-  console.log(state.visible);
-  if (state.visible) {
-    if (ref.current) {
-      ref.current.scroll({ top: 0, behavior: 'smooth' });
-    }
-  }
+  const explore = () => dispatch({ type: 'hide' });
 
   return (
-    <div id="landing" className={state.visible ? '' : 'hide'} ref={ref}>
-      <div className="landing__container full">
+    <main
+      id="landing"
+      className={state.visible ? '' : 'hide'}
+      inert={!state.visible}
+      ref={ref}
+    >
+      <section className="landing__hero">
         <Background />
-        <div className="landing__content">
-          <Title />
-          <Reveal type="zoomIn" duration={500} delay={700}>
-            <button className="landing__button" onClick={handleExplore}>
-              Explorer
-            </button>
-          </Reveal>
-        </div>
-      </div>
-      <div className="landing__container">
+        <Title />
+        <button className="button primary" onClick={explore}>
+          Explorer
+        </button>
+      </section>
+      <section className="landing__section">
         <Home />
-      </div>
-      <div className="landing__container">
+      </section>
+      <section className="landing__section">
         <Projects />
-      </div>
-      <div className="landing__container full">
-        <Reveal type="zoomIn" duration={300}>
-          <button className="landing__button" onClick={handleExplore}>
-            Explorer
-          </button>
-        </Reveal>
-        <Footer />
-      </div>
-    </div>
+      </section>
+      <section className="landing__section">
+        <button className="button primary" onClick={explore}>
+          Explorer
+        </button>
+      </section>
+      <Footer />
+    </main>
   );
 };
+
+export default Landing;

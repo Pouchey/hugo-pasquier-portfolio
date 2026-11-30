@@ -1,122 +1,144 @@
-.overlay__modal{
-  position: fixed;
-  z-index: 500;
-  top: 0;
-  left: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  visibility: hidden;
-  background-color: rgba(0, 0, 0, 0.9);
-  transition: all 0.3s ease;
+.overlay__modal {
+  width: min(1100px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  border: 3px solid white;
+  background: var(--dark-color-2);
+  color: white;
+  overflow: auto;
 }
 
-.overlay__modal.active{
-  opacity: 1;
-  visibility: visible;
+.overlay__modal::backdrop {
+  background: rgb(0 0 0 / 80%);
 }
 
-.overlay__modal__container{
+.overlay__modal__container {
   position: relative;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  background: var(--dark-color-2);
+}
+
+.overlay__modal__gallery {
   display: flex;
   flex-direction: column;
-  width: 80%;
-  height: 80%;
-  overflow: hidden;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-  transition: 0.3s ease;
+  min-width: 0;
+  background: black;
 }
 
-
-
-.overlay__modal__header{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 200px;
-  background-size: cover;
-  background-position: center;
-  
-}
-
-.overlay__modal__content{
-  display: grid;
+.overlay__modal__image {
+  display: block;
   flex: 1;
-  grid-template-columns: 1fr 2fr;
-  align-items: center;
-  grid-gap: 20px;
   width: 100%;
-  margin: 40px 0;
-  padding: 0 40px;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
 }
 
+.overlay__modal__thumbnails {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  overflow-x: auto;
+}
 
-.overlay__modal__technologies{
+.overlay__modal__thumbnails button {
+  flex: 0 0 96px;
+  height: 60px;
+  border: 3px solid transparent;
+  opacity: 0.6;
+}
+
+.overlay__modal__thumbnails button:hover,
+.overlay__modal__thumbnails button[aria-current='true'] {
+  opacity: 1;
+}
+
+.overlay__modal__thumbnails button[aria-current='true'] {
+  border-color: var(--primary-color);
+}
+
+.overlay__modal__thumbnails img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay__modal__content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px 32px 32px;
+}
+
+.overlay__modal__title {
+  padding-right: 32px;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.overlay__modal__technologies {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  width: 100%;
-  padding: 0 40px;
+  gap: 8px 20px;
+  list-style: none;
 }
 
-/* img*/
-.overlay__modal__technology{
-  height: 100px;
-  object-fit: cover;
-  transition: 0.3s ease;
-
-}
-
-.overlay__modal__footer{
+.overlay__modal__technologies li {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  width: 100%;
-  padding: 8px;
+  gap: 8px;
 }
 
-
-.overlay__modal__title{
-  font-size: 7vw;
-  color: white;
-  transition: 0.3s ease;
-    
+.overlay__modal__technologies img {
+  width: 36px;
+  height: 36px;
+  padding: 4px;
+  background: white;
+  object-fit: contain;
 }
 
-
-.overlay__modal__image{
-  justify-self: center;
-  max-width: 400px;
-  object-fit: cover;
-  border-radius: 4px;
-  transition: 0.3s ease;
+.overlay__modal__description {
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
-.overlay__modal__description{
-  font-size: 1.5em;
-  line-height: 1.5;
-  color: white;
-  transition: 0.3s ease;
+.overlay__modal__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
 }
 
+.overlay__modal__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  font-size: 2rem;
+  line-height: 1;
+}
 
+.overlay__modal__close:hover {
+  background: white;
+  color: var(--dark-color-2);
+}
 
-@media screen and (max-width: 1000px) {
-  .overlay__modal__container{
-    width: 80%;
-    height: 70%;
-    overflow: auto;
-  }
-  .overlay__modal__content{
+@media (max-width: 800px) {
+  .overlay__modal__container {
     grid-template-columns: 1fr;
-
-  }
-  .overlay__modal__description{
-    font-size: 1em;
   }
 
+  .overlay__modal__content {
+    padding: 24px 20px;
+  }
+
+  .overlay__modal__close {
+    background: rgb(0 0 0 / 70%);
+  }
 }

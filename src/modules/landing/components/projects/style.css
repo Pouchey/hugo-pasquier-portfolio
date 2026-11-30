@@ -1,110 +1,79 @@
-.landing__projects{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 0 200px;
-  background-color: #0e0e0e;
+.landing__projects {
+  width: min(1200px, 100%);
 }
 
-.landing__projects__header{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  transition: 0.3s ease;
+.landing__projects__title {
+  width: fit-content;
+  margin-bottom: 40px;
+  border-bottom: 8px solid var(--primary-color);
+  font-size: 2.5rem;
+  font-family: var(--font-display);
 }
 
-.landing__projects__title{
-  font-size: 3rem;
-  color: white;
-  transition: 0.3s ease;
+/* The first two projects are games: they get the larger tiles. */
+.landing__projects__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
 }
 
-.landing__projects__header .landing__projects__title::after{
-  content: "";
+.landing__projects__item {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--dark-color-2);
+  text-align: left;
+  overflow: hidden;
+}
+
+.landing__projects__item:nth-child(-n + 2) {
+  grid-column: span 2;
+  aspect-ratio: 16 / 9;
+}
+
+.landing__projects__item img {
   display: block;
   width: 100%;
-  height: 8px;
-  background: #9d1cc4;
-  margin: 20px 0;
-  transition: 0.3s ease;
-}
-.landing__projects__list{
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: minmax(0, 300px);
-  grid-gap: 40px;
-  width: 100%;
-  height: 100%;
-  margin-top: 100px;
-  transition: 0.3s ease;
-}
-.landing__projects__item{
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  cursor: pointer;
-}
-.landing__projects__item__image{
-  width: 100%;
   height: 100%;
   object-fit: cover;
-  background: #1e1e1e;
-  transition: 0.3s ease;
-}
-.landing__projects__item__image >*{
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: 0.3s ease;
+  transition: opacity 0.3s;
 }
 
-.landing__projects__item__info{
+.landing__projects__item:hover img {
+  opacity: 0.6;
+}
+
+.landing__projects__item__info {
   position: absolute;
-  top: 0;
+  right: 0;
+  bottom: 0;
   left: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  padding: 20px;
-  opacity: 0;
-  background-color: rgba(0,0,0,0.7);
-  transition: 0.3s ease;
+  padding: 48px 16px 14px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 85%));
 }
 
-.landing__projects__item__title{
-  font-size: 2.5rem;
-  color: white;
-  transition: 0.3s ease;
+.landing__projects__item__info strong {
+  font-size: 1.25rem;
 }
 
-.landing__projects__item__description{
-  font-size: 1.3rem;
-  color: white;
-  transition: 0.3s ease;
+.landing__projects__item__info span {
+  font-size: 0.875rem;
 }
 
-.landing__projects__item:hover .landing__projects__item__info{
-  opacity: 1;
-}
-
-@media screen and (max-width: 800px){
-  .landing__projects{
-    padding: 40px;
+@media (max-width: 900px) {
+  .landing__projects__list {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
-@media screen and (max-width: 1200px){
-  .landing__projects__list{
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+@media (max-width: 520px) {
+  .landing__projects__list {
+    grid-template-columns: 1fr;
+  }
+
+  .landing__projects__item:nth-child(n) {
+    grid-column: auto;
+    aspect-ratio: 16 / 10;
   }
 }
