@@ -1,72 +1,92 @@
-#resume{
+#resume {
   position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 100vh;
-  width: 100vw;
-  background-color: white;
-  
-  transition: all 0.5s;
+  z-index: 20;
+  inset: 0;
+  background: white;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
 }
 
-.resume__container{
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 100vh;
-  width: 100vw;
+#resume.closed {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.resume__container {
+  height: 100%;
   overflow: auto;
 }
 
-.opened{
-  z-index: 20;
-  opacity: 1;
-}
-.closed{
-  z-index: -1;
-  opacity: 0;
+.resume__layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 680px);
+  gap: 64px;
+  justify-content: center;
+  align-items: start;
+  padding: 48px 24px 80px;
 }
 
-.resume__go__back__button{
-  position: fixed;
+.resume__go__back__button {
+  position: absolute;
   z-index: 10;
-  top: 32px;
+  top: 24px;
   left: 0;
   display: flex;
   align-items: center;
   gap: 8px;
-  background-color: rgba(0,0,0,0.5);
-  border: none;
-  outline: none;
-  cursor: pointer;
-  transition: all 0.5s;
-  padding: 8px 16px 8px 50px
-}
-
-.resume__go__back__button span{
-  font-size: 1rem;
-  font-weight: 900;
+  padding: 10px 16px 10px 24px;
+  background: rgb(14 14 14 / 85%);
   color: white;
+  font-weight: 700;
 }
 
+.resume__go__back__button:hover {
+  background: var(--primary-color);
+}
 
-.resume__common__container{
-  display: flex;
+.resume__common__container {
+  margin-bottom: 48px;
+}
+
+.resume__common__container h2 {
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--primary-color);
+  font-size: 1.75rem;
+  font-family: var(--font-display);
+}
+
+/* Rows shared by the soft skills, school and work sections. */
+.resume__common__container .wrapper {
+  display: grid;
+  grid-template-columns: 160px 1fr;
   gap: 16px;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  max-width: 580px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
-.resume__common__container h1{
-  font-size: 2rem;
-  font-weight: 900;
-  color: var(--dark-color-1);
+.resume__common__container .wrapper > p {
+  font-weight: 600;
 }
 
+.resume__common__container .content p:first-child {
+  font-weight: 700;
+}
+
+.resume__common__container .content p + p {
+  color: var(--color-muted);
+}
+
+@media (max-width: 900px) {
+  .resume__layout {
+    grid-template-columns: minmax(0, 680px);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .resume__common__container .wrapper {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

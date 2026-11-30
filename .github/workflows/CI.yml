@@ -1,39 +1,21 @@
 name: CI
 on: push
 jobs:
-  lint:
-    name: Lint
-    runs-on: ubuntu-latest
-
-    steps:
-    - uses: actions/checkout@v3
-    - uses: actions/setup-node@v3
-      with:
-        node-version: 18
-    - name: Install packages
-      run: npm install
-    - name: Lint
-      run: npm run lint:all
-    - uses: actions/cache@v2
-      id: restore-build
-      with:
-        path: ./*
-        key: ${{ github.sha }}
-
   build:
-    name: Build
+    name: Lint and build
     runs-on: ubuntu-latest
-    needs: [lint]
 
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 16
-      - uses: actions/cache@v2
-        id: restore-build
-        with:
-          path: ./*
-          key: ${{ github.sha }}
+          node-version: 22
+          cache: npm
+      - name: Install packages
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Check formatting
+        run: npm run format:check
       - name: Build
         run: npm run build

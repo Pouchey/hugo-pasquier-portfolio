@@ -1,32 +1,25 @@
 {
   "compilerOptions": {
-    "target": "ESNext",
-    "useDefineForClassFields": true,
-    "lib": ["DOM", "DOM.Iterable", "ESNext"],
-    "allowJs": false,
-    "skipLibCheck": true,
-    "esModuleInterop": false,
-    "allowSyntheticDefaultImports": true,
-    "strict": true,
-    "forceConsistentCasingInFileNames": true,
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
     "module": "ESNext",
-    "moduleResolution": "Node",
-    "resolveJsonModule": true,
+    "moduleResolution": "Bundler",
+    "skipLibCheck": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
+    "types": ["vite/client", "vite-plugin-svgr/client", "node"],
     "paths": {
       "_assets/*": ["./src/assets/*"],
       "_components/*": ["./src/components/*"],
-      "_hooks/*": ["./src/hooks/*"],
       "_modules/*": ["./src/modules/*"],
       "_style/*": ["./src/style/*"],
       "_types/*": ["./src/types/*"],
-      "_utils/*": ["./src/utils/*"],
-      
-    },
+      "_utils/*": ["./src/utils/*"]
+    }
   },
-
-  "include": ["src"],
-  "references": [{ "path": "./tsconfig.node.json" }]
+  "include": ["src", "vite.config.ts"]
 }

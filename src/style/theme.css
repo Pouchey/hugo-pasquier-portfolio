@@ -1,9 +1,9 @@
-:root{
-
+:root {
   --primary-color: #9d1cc4;
   --dark-color-1: #0e0e0e;
   --dark-color-2: #1e1e1e;
+  --color-muted: #5e5e66;
   --color-border: #d1d1d1;
-  
-
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Poppins', 'Inter Variable', sans-serif;
 }

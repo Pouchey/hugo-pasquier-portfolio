@@ -2,21 +2,14 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  scrollbar-width: none;
-  line-height: 1.2;
-}
-
-*::-webkit-scrollbar {
-  display: none;
 }
 
 body {
-  height: 100%;
-  color: #1e1e1e;
-  font-weight: 400;
-  font-size: 14px;
-  font-family: 'Inter';
-  line-height: 18px;
+  color: var(--dark-color-2);
+  font-size: 1rem;
+  font-family: var(--font-body);
+  line-height: 1.4;
+  background: var(--dark-color-1);
 }
 
 a {
@@ -24,12 +17,72 @@ a {
   text-decoration: none;
 }
 
+button {
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+
 #app {
   position: relative;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
+.scene__canvas {
+  position: absolute !important;
+  inset: 0;
+}
 
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border: 3px solid currentcolor;
+  color: white;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
 
+.button:hover {
+  border-color: white;
+  background: white;
+  color: var(--dark-color-2);
+}
+
+.button.primary {
+  padding: 16px 32px;
+  border-color: var(--primary-color);
+  background: var(--dark-color-1);
+  font-size: 1.25rem;
+}
+
+.button.primary:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

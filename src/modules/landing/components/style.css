@@ -1,15 +1,13 @@
-#landing{ 
-  position:absolute;
+#landing {
+  position: absolute;
   z-index: 2;
-  top: 0;
-  left: 0;
-  height: 100vh;
-  width: 100vw;
+  inset: 0;
   background: var(--dark-color-1);
-  overflow: auto;
-  opacity: 1;
-  visibility: visible;
-  transition: all 0.4s ease-in-out;
+  color: white;
+  overflow: hidden auto;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
 }
 
 #landing.hide {
@@ -17,63 +15,20 @@
   visibility: hidden;
 }
 
-.landing__container {
+.landing__hero {
   position: relative;
-  z-index: 1;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  width: 100vw;
-  padding: 5% 0;
-}
-
-.landing__container.full{
-  min-height: 100vh;
-}
-.landing__content {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
   justify-content: center;
-  align-items: center;
-  height: 100%;
-  width: 100%; 
-  margin-top: -5rem;
+  gap: 32px;
+  min-height: 100%;
+  padding: 96px 24px;
 }
 
-
-.landing__title {
-  font-size: 3rem;
-  font-weight: 700;
-  color: white;
-  text-align: center;
-  margin-bottom: 1rem;
-}
-
-.landing__title  span {
-  color: var(--primary-color);
-}
-
-
-.landing__button {
+.landing__section {
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 1em 2em;
-  border: 3px solid var(--primary-color); 
-  color: white;
-  background-color: var(--dark-color-1);
-  font-size: 1.5em;
-  font-weight: 700;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.4s ease-in-out;
-
-}
-
-.landing__button:hover {
-  background-color: var(--primary-color);
-  color: white;
-
+  padding: 72px 24px;
 }

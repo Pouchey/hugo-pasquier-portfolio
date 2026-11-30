@@ -1,29 +1,56 @@
-import React from 'react';
-
 import {
-  OverlayContextInterface,
-  DefaultOverlayContext,
-} from '_modules/overlay/types/context';
+  createContext,
+  Dispatch,
+  ReactNode,
+  useContext,
+  useReducer,
+} from 'react';
 
-import useOverlayReducer from './useReducer';
+export interface OverlayState {
+  /** Monitor the camera is looking at, in the 3D view. */
+  monitorId: string | null;
+  /** Project displayed in the modal. Kept while the modal fades out. */
+  projectName: string | null;
+  isModalOpen: boolean;
+}
 
-const OverlayContext = React.createContext<OverlayContextInterface>(
-  DefaultOverlayContext
-);
-OverlayContext.displayName = 'Overlay';
+type OverlayAction =
+  | { type: 'focusMonitor'; monitorId: string }
+  | { type: 'openProject'; projectName: string }
+  | { type: 'closeProject' }
+  | { type: 'resetCamera' };
 
-export const useOverlayContext = () => React.useContext(OverlayContext);
-
-type ProviderProps = {
-  children: React.ReactNode;
+const initialState: OverlayState = {
+  monitorId: null,
+  projectName: null,
+  isModalOpen: false,
 };
 
-export const OverlayProvider = ({ children }: ProviderProps) => {
-  const [state, dispatch] = useOverlayReducer();
+const reducer = (state: OverlayState, action: OverlayAction): OverlayState => {
+  switch (action.type) {
+    case 'focusMonitor':
+      return { ...state, monitorId: action.monitorId };
+    case 'openProject':
+      return { ...state, projectName: action.projectName, isModalOpen: true };
+    case 'closeProject':
+      return { ...state, isModalOpen: false };
+    case 'resetCamera':
+      return { ...state, monitorId: null };
+  }
+};
 
-  const value = { state, dispatch };
+const OverlayContext = createContext<{
+  state: OverlayState;
+  dispatch: Dispatch<OverlayAction>;
+}>({ state: initialState, dispatch: () => undefined });
 
+export const useOverlayContext = () => useContext(OverlayContext);
+
+export const OverlayProvider = ({ children }: { children: ReactNode }) => {
+  const [state, dispatch] = useReducer(reducer, initialState);
   return (
-    <OverlayContext.Provider value={value}>{children}</OverlayContext.Provider>
+    <OverlayContext.Provider value={{ state, dispatch }}>
+      {children}
+    </OverlayContext.Provider>
   );
 };

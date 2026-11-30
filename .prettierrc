@@ -5,12 +5,15 @@
     "^_assets(.*)$",
     "^_components(.*)$",
     "^_modules(.*)$",
-    "^_hooks(.*)$",
     "^_style(.*)$",
     "^_types(.*)$",
     "^_utils(.*)$",
     "^../(.*)$",
     "^./(.*)$"
   ],
-  "importOrderSeparation": true
+  "importOrderSeparation": true,
+  "plugins": [
+    "@trivago/prettier-plugin-sort-imports"
+  ],
+  "trailingComma": "es5"
 }

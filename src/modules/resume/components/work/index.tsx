@@ -1,9 +1,7 @@
-import './style.css';
-
 export default () => {
   return (
     <div className="resume__common__container">
-      <h1>Expériences</h1>
+      <h2>Expériences</h2>
       <div className="resume__work__container">
         <div className="resume__work__list">
           <div className="wrapper">

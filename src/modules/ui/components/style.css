@@ -1,92 +1,74 @@
-.ui__header{
+.ui__header {
   position: absolute;
   z-index: 10;
-  top: 40px;
+  top: 0;
   left: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 0 20px;
-}
-
-.ui__title{
-  font-size: 20px;
+  padding: 24px;
   color: white;
-  white-space: nowrap;
-  cursor: pointer;
+  pointer-events: none;
 }
 
-.ui__info{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 40px;
-  padding: 8px;
-  border: 3px solid white;
-  font-size: 20px;
-  white-space: nowrap;
-  color: white;
-  transition: 0.3s ease;
+/* The landing page scrolls underneath. */
+.ui__header.opaque {
+  padding-bottom: 40px;
+  background: linear-gradient(var(--dark-color-1) 55%, transparent);
 }
 
-.ui__info:hover{
-  background:white;
-  color: #1e1e1e;
-  cursor: pointer;
-
+.ui__header > * {
+  pointer-events: auto;
 }
 
-.ui__footer{
+.ui__title {
+  padding: 8px 0;
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-shadow: 0 0 8px black;
+}
+
+.ui__title:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--primary-color);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.ui__networks {
   position: absolute;
-  z-index: 10;
-  bottom: 40px;
-  left: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 0 20px;
-}
-
-.ui__networks{
+  z-index: 1;
+  bottom: 24px;
+  left: 24px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
-}
-
-.ui__network{
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: 100%;
-  padding: 4px;
-}
-
-.ui__network-icon{
-  width: 2rem;
-  height: 2rem;
-  border-radius: 4px;
-}
-
-.ui__network__name{
-  font-size: 1rem;
+  gap: 8px;
   color: white;
-  margin-left: 10px;
 }
 
-.ui__network:hover{
-  cursor: pointer;
+.ui__network {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  font-size: 1rem;
+  transition: background-color 0.2s;
+}
+
+.ui__network:hover {
   background: white;
-  border-radius: 4px; 
+  color: var(--dark-color-2);
 }
 
-.ui__network:hover svg {
-  fill: #1e1e1e !important;
-}
+@media (max-width: 900px) {
+  .ui__header {
+    padding-inline: 16px;
+  }
 
-.ui__network:hover .ui__network__name{
-  color: #1e1e1e;
+  /* The bottom of the screen belongs to the project navigation. */
+  .ui__networks {
+    display: none;
+  }
 }
-

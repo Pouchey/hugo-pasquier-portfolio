@@ -1,12 +1,7 @@
-.resume__header__img{
-  width: 100vw;
+.resume__header__img {
+  display: block;
+  width: 100%;
   height: 250px;
-  max-height: 250px;
-  margin-bottom: 50px;
   object-fit: cover;
-  object-position: center;
   filter: grayscale(100%);
 }
-
-
-
